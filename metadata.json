@@ -1,0 +1,5 @@
+{
+  "name": "AI Quote Hub",
+  "description": "An interactive and personalized quote generator powered by AI. Discover quotes tailored to your mood, play 'Guess the Author', and explore quotes from around the world.",
+  "requestFramePermissions": []
+}
