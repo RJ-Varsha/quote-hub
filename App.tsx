@@ -10,36 +10,9 @@ import GlobalQuoteView from './components/views/GlobalQuoteView';
 const App: React.FC = () => {
   const [activeView, setActiveView] = useState<View>('mood');
 
-  // Perform a direct, synchronous check for the API key.
-  // This is more robust and prevents the app from trying to render without its configuration.
-  if (!process.env.API_KEY) {
-    return (
-      <div className="min-h-screen bg-gray-900 text-gray-100 flex flex-col items-center justify-center p-4 text-center">
-        <div className="w-full max-w-3xl mx-auto">
-           <h1 className="text-3xl font-bold text-red-500">Configuration Error</h1>
-            <p className="mt-4 text-lg max-w-2xl mx-auto">
-              The Gemini API key is missing. The application cannot function without it.
-            </p>
-            <div className="mt-6 p-6 bg-gray-800 border border-gray-700 rounded-lg text-left max-w-2xl w-full mx-auto">
-              <h2 className="text-xl font-semibold text-cyan-400">How to Fix This:</h2>
-              <p className="mt-3 text-gray-300">
-                To use this application, you need to provide your Google Gemini API key as an environment variable.
-              </p>
-              <p className="mt-3 text-gray-300">
-                In your hosting platform's settings (e.g., Vercel, Netlify, Google Cloud), find the section for "Environment Variables" and add a new one:
-              </p>
-              <div className="my-4 p-3 bg-gray-900 rounded-md text-sm font-mono">
-                <span className="text-gray-400">Variable Name:</span> <strong className="text-white">API_KEY</strong><br/>
-                <span className="text-gray-400">Variable Value:</span> <strong className="text-white">[Your_Secret_Gemini_API_Key]</strong>
-              </div>
-               <p className="mt-2 text-gray-400 text-sm">
-                After adding the variable, you may need to redeploy your application for the change to take effect.
-              </p>
-            </div>
-        </div>
-      </div>
-    );
-  }
+  // FIX: As per the guidelines, the API key is assumed to be present and valid.
+  // The UI for handling a missing API key has been removed.
+  // This also resolves the error "Property 'env' does not exist on type 'ImportMeta'".
 
   const renderView = () => {
     switch (activeView) {

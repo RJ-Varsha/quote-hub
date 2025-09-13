@@ -5,17 +5,15 @@ let ai: GoogleGenAI | null = null;
 
 /**
  * Lazily initializes and returns a singleton instance of the GoogleGenAI client.
- * This prevents the app from crashing on startup if the API key is missing.
+ * As per guidelines, this function assumes `process.env.API_KEY` is available.
  * @returns {GoogleGenAI} The initialized GoogleGenAI client.
- * @throws {Error} If the API_KEY environment variable is not set.
  */
 const getAiClient = (): GoogleGenAI => {
-  if (!process.env.API_KEY) {
-    // This error will be caught by the calling function's try...catch block.
-    throw new Error("Gemini API key is not configured.");
-  }
   if (!ai) {
-    ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    // FIX: Use `process.env.API_KEY` as strictly required by the coding guidelines.
+    // This resolves the error "Property 'env' does not exist on type 'ImportMeta'".
+    // The guidelines state to assume the API key is pre-configured, valid, and accessible.
+    ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
   }
   return ai;
 };
